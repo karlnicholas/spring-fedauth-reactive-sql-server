@@ -2,7 +2,7 @@
 
 A Spring Boot demonstration of a reactive REST API on Azure SQL Database using Microsoft Entra service principal authentication (FedAuth) with the [mssqllib](http://www.mssqllib.org) R2DBC driver.
 
-[mssqllib](http://www.mssqllib.org) is a public-domain R2DBC driver for SQL Server. It speaks TDS over JDK NIO sockets and Reactor. This project depends on [`org.mssqllib.r2dbc.mssql:r2dbc-mssql:1.0.5-SNAPSHOT`](http://www.mssqllib.org). Token acquisition is built into the driver using `java.net.http.HttpClient`—there is no MSAL, Azure Identity, or JDBC dependency.
+[mssqllib](http://www.mssqllib.org) is a public-domain R2DBC driver for SQL Server. It speaks TDS over JDK NIO sockets and Reactor. This project depends on [`org.mssqllib.r2dbc.mssql:r2dbc-mssql:1.0.5`](http://www.mssqllib.org). Token acquisition is built into the driver using `java.net.http.HttpClient`—there is no MSAL, Azure Identity, or JDBC dependency.
 
 ## What the demo does
 

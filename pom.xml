@@ -14,7 +14,7 @@
 	<name>spring-fedauth-reactive-sql-server</name>
 	<description>Minimal reactive REST demo on Azure SQL using mssqllib R2DBC and Entra service principal FedAuth.</description>
 	<properties>
-		<java.version>21</java.version>
+		<java.version>17</java.version>
 	</properties>
 	<dependencies>
 		<!-- Reactive HTTP. The servlet starter is intentionally absent so Boot starts Netty. -->
@@ -40,7 +40,7 @@
 		<dependency>
 			<groupId>org.mssqllib.r2dbc.mssql</groupId>
 			<artifactId>r2dbc-mssql</artifactId>
-			<version>1.0.5-SNAPSHOT</version>
+			<version>1.0.5</version>
 			<exclusions>
 				<!-- Boot's Reactor BOM wins. The driver is built against Reactor 3.8.7. -->
 				<exclusion>
