@@ -12,7 +12,7 @@ The HTTP stack is WebFlux. Queries go through `DatabaseClient` from `spring-boot
 
 ## Prerequisites
 
-- Java 21
+- Java 17
 - An Azure SQL Database with a Microsoft Entra Administrator configured
 - A Microsoft Entra application registration (service principal) with a client secret
 - Firewall rule allowing your workstation or container to reach `<server>.database.windows.net:1433`
@@ -77,7 +77,7 @@ curl -i -X DELETE http://localhost:8080/demoreactive/1
 `application.properties` sets the authentication mode in the URL:
 
 ```text
-spring.r2dbc.url=r2dbc:mssql://${AZURE_SQL_HOST:localhost}:1433/${AZURE_SQL_DATABASE:demoreactive}?authentication=ActiveDirectoryServicePrincipal&trustServerCertificate=true
+spring.r2dbc.url=r2dbc:mssql://${AZURE_SQL_HOST:localhost}:1433/${AZURE_SQL_DATABASE:demoreactive}?authentication=ActiveDirectoryServicePrincipal
 ```
 
 `FedAuthR2dbcConfiguration` supplies `TdsLibOptions.ENTRA_CLIENT_ID` and `TdsLibOptions.ENTRA_CLIENT_SECRET` via a Spring Boot `ConnectionFactoryOptionsBuilderCustomizer`.
