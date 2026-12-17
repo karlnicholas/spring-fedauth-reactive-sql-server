@@ -56,7 +56,13 @@ curl http://localhost:8080/diagnostics/db
 
 curl http://localhost:8080/diagnostics/pool
 
+curl http://localhost:8080/diagnostics/performance
+
 curl http://localhost:8080/actuator/health
+
+curl http://localhost:8080/actuator/metrics/r2dbc.mssql.token.acquisition
+
+curl http://localhost:8080/actuator/metrics/r2dbc.mssql.statement.execute
 
 curl -i -X POST http://localhost:8080/demoreactive -H "Content-Type: application/json" -d "{\"note\":\"hello\"}"
 
@@ -80,7 +86,11 @@ curl -i -X DELETE http://localhost:8080/demoreactive/1
 spring.r2dbc.url=r2dbc:mssql://${AZURE_SQL_HOST:localhost}:1433/${AZURE_SQL_DATABASE:demoreactive}?authentication=ActiveDirectoryServicePrincipal
 ```
 
-`FedAuthR2dbcConfiguration` supplies `TdsLibOptions.ENTRA_CLIENT_ID` and `TdsLibOptions.ENTRA_CLIENT_SECRET` via a Spring Boot `ConnectionFactoryOptionsBuilderCustomizer`.
+`FedAuthR2dbcConfiguration` supplies `TdsLibOptions.ENTRA_CLIENT_ID`, `TdsLibOptions.ENTRA_CLIENT_SECRET`, and `TdsLibOptions.PERFORMANCE_LOG_CALLBACK` (`R2dbcPerformanceMonitor`, added in `r2dbc-mssql` `1.0.9`) via a Spring Boot `ConnectionFactoryOptionsBuilderCustomizer`.
+
+## Performance observability
+
+`R2dbcPerformanceMonitor` implements mssqllib's zero-dependency `PerformanceLogCallback` SPI and records every driver activity (`CONNECTION`, `PRELOGIN`, `TLS_HANDSHAKE`, `LOGIN`, `TOKEN_ACQUISITION`, `STATEMENT_REQUEST_BUILD`, `STATEMENT_FIRST_SERVER_RESPONSE`, `STATEMENT_EXECUTE`) as a Micrometer timer (`r2dbc.mssql.*`) exposed at `/actuator/metrics/r2dbc.mssql.*` and summarized at `/diagnostics/performance`. No client secrets or access tokens are ever recorded or returned.
 
 Keep `io.r2dbc:r2dbc-mssql` off this classpath. `reactor-core` is excluded from `r2dbc-mssql` so Spring Boot's Reactor BOM wins.
 

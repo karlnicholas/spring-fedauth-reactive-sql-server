@@ -25,14 +25,17 @@ public class DiagnosticsController {
 	private final DatabaseClient databaseClient;
 	private final ConnectionFactory connectionFactory;
 	private final Environment environment;
+	private final R2dbcPerformanceMonitor performanceMonitor;
 
 	public DiagnosticsController(
 			DatabaseClient databaseClient,
 			ConnectionFactory connectionFactory,
-			Environment environment) {
+			Environment environment,
+			R2dbcPerformanceMonitor performanceMonitor) {
 		this.databaseClient = databaseClient;
 		this.connectionFactory = connectionFactory;
 		this.environment = environment;
+		this.performanceMonitor = performanceMonitor;
 	}
 
 	@GetMapping("/db")
@@ -68,6 +71,11 @@ public class DiagnosticsController {
 		body.put("pooled", true);
 		pool.getMetrics().ifPresent(metrics -> addMetrics(body, metrics));
 		return Mono.just(body);
+	}
+
+	@GetMapping("/performance")
+	public Mono<Map<String, Object>> performance() {
+		return Mono.just(performanceMonitor.snapshot());
 	}
 
 	private static void addMetrics(Map<String, Object> body, PoolMetrics metrics) {

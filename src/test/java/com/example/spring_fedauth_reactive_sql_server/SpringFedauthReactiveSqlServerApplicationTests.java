@@ -93,6 +93,20 @@ class SpringFedauthReactiveSqlServerApplicationTests {
 			.expectBody()
 			.jsonPath("$.pooled").isEqualTo(true)
 			.jsonPath("$.maxAllocatedSize").isEqualTo(4);
+
+		client.get()
+			.uri("/diagnostics/performance")
+			.exchange()
+			.expectStatus().isOk()
+			.expectBody()
+			.jsonPath("$.enabled").isEqualTo(true)
+			.jsonPath("$.activities.TOKEN_ACQUISITION.count").isNumber()
+			.jsonPath("$.activities.STATEMENT_EXECUTE.count").isNumber();
+
+		client.get()
+			.uri("/actuator/metrics/r2dbc.mssql.statement.execute")
+			.exchange()
+			.expectStatus().isOk();
 	}
 
 }

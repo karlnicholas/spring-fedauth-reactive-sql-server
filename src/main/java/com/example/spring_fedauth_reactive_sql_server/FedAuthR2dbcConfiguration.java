@@ -17,13 +17,16 @@ import org.springframework.core.env.Environment;
 public class FedAuthR2dbcConfiguration {
 
 	@Bean
-	ConnectionFactoryOptionsBuilderCustomizer fedAuthOptions(Environment environment) {
+	ConnectionFactoryOptionsBuilderCustomizer fedAuthOptions(
+			Environment environment,
+			R2dbcPerformanceMonitor performanceMonitor) {
 		String clientId = required(environment, "AZURE_CLIENT_ID");
 		String clientSecret = required(environment, "AZURE_CLIENT_SECRET");
 		return builder -> {
 			builder.option(TdsLibOptions.AUTHENTICATION, "ActiveDirectoryServicePrincipal");
 			builder.option(TdsLibOptions.ENTRA_CLIENT_ID, clientId);
 			builder.option(TdsLibOptions.ENTRA_CLIENT_SECRET, clientSecret);
+			builder.option(TdsLibOptions.PERFORMANCE_LOG_CALLBACK, performanceMonitor);
 		};
 	}
 
