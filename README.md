@@ -90,7 +90,7 @@ spring.r2dbc.url=r2dbc:mssql://${AZURE_SQL_HOST:localhost}:1433/${AZURE_SQL_DATA
 
 ## Performance observability
 
-`R2dbcPerformanceMonitor` implements mssqllib's zero-dependency `PerformanceLogCallback` SPI and records every driver activity (`CONNECTION`, `PRELOGIN`, `TLS_HANDSHAKE`, `LOGIN`, `TOKEN_ACQUISITION`, `STATEMENT_REQUEST_BUILD`, `STATEMENT_FIRST_SERVER_RESPONSE`, `STATEMENT_EXECUTE`) as a Micrometer timer (`r2dbc.mssql.*`) exposed at `/actuator/metrics/r2dbc.mssql.*` and summarized at `/diagnostics/performance`. No client secrets or access tokens are ever recorded or returned.
+`R2dbcPerformanceMonitor` implements mssqllib's zero-dependency `PerformanceLogCallback` SPI and records every driver activity (`CONNECTION`, `PRELOGIN`, `TLS_HANDSHAKE`, `LOGIN`, `TOKEN_ACQUISITION`, `STATEMENT_QUEUED`, `STATEMENT_REQUEST_BUILD`, `STATEMENT_FIRST_SERVER_RESPONSE`, `STATEMENT_EXECUTE`) as a Micrometer timer (`r2dbc.mssql.*`) exposed at `/actuator/metrics/r2dbc.mssql.*` and summarized at `/diagnostics/performance`. No client secrets or access tokens are ever recorded or returned.
 
 Keep `io.r2dbc:r2dbc-mssql` off this classpath. `reactor-core` is excluded from `r2dbc-mssql` so Spring Boot's Reactor BOM wins.
 
